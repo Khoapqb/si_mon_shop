@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js" defer></script>
   <style>
     :root {
       --bg: #f7fbf8;
@@ -40,6 +41,27 @@
     img { display: block; max-width: 100%; }
     a { color: inherit; }
     .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
+    main, footer { position: relative; z-index: 1; }
+
+    /* Background Santa Lottie */
+    .santa-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .santa-flight {
+      position: absolute;
+      left: 50%;
+      top: 24vh;
+      width: max(100vw, 680px);
+      aspect-ratio: 2 / 1;
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity .35s ease;
+    }
+    .santa-flight.is-flying { opacity: 0.58; }
 
     /* Header */
     header {
@@ -67,15 +89,23 @@
     .btn-ghost:hover { background: var(--pine); color: #fff !important; }
 
     /* Hero */
-    .hero { position: relative; padding: 52px 0 32px; text-align: center; overflow: hidden; }
-    .hero-inner { position: relative; z-index: 1; }
+    .hero { position: relative; padding: 52px 0 36px; text-align: center; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .hero-inner { position: relative; z-index: 2; }
     .hero-decor {
       position: absolute; pointer-events: none; z-index: 0;
     }
     .hero-decor--tl { top: 14px; left: 8px; width: 52px; height: 52px; }
     .hero-decor--tr { top: 16px; right: 8px; width: 56px; height: 56px; }
-    .hero-decor--bl { bottom: 8px; left: 56px; width: 32px; height: 32px; }
-    .hero-decor--br { bottom: 10px; right: 56px; width: 30px; height: 30px; }
+    .hero-decor--bl { bottom: 18px; left: 56px; width: 32px; height: 32px; }
+    .hero-reindeer {
+      position: absolute;
+      right: 20px;
+      bottom: 0;
+      width: 152px;
+      height: 152px;
+      pointer-events: none;
+      z-index: 1;
+    }
     .tag {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 14px; border-radius: 999px;
@@ -168,14 +198,19 @@
     .footer-inner { display: block; line-height: 1.5; }
     .footer-ico { display: inline-block; vertical-align: -2px; margin-right: 6px; }
 
+    @media (max-width: 979px) {
+      .hero { padding-bottom: 0; }
+      .hero-reindeer { position: static; margin: -12px auto 0; width: 124px; height: 124px; }
+    }
     @media (max-width: 780px) {
-      .hero-decor--bl, .hero-decor--br { display: none; }
+      .hero-decor--bl { display: none; }
       .contact-card { padding: 52px 56px 36px; }
     }
     @media (max-width: 640px) {
       .nav-links a:not(.btn) { display: none; }
-      .hero { padding: 36px 0 24px; }
+      .hero { padding: 36px 0 0; }
       .hero-decor--tl, .hero-decor--tr { width: 36px; height: 36px; top: 8px; }
+      .hero-reindeer { width: 112px; height: 112px; margin-top: -10px; }
       .contact-card { padding: 38px 16px 28px; }
       .contact-decor { width: 24px; height: 24px; top: 10px; }
     }
@@ -184,9 +219,15 @@
       .logo img { width: 52px; height: 52px; }
       .nav .btn { padding: 9px 14px; font-size: .92rem; white-space: nowrap; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .santa-bg { display: none; }
+    }
   </style>
 </head>
 <body>
+  <div class="santa-bg" aria-hidden="true">
+    <div id="santa-lottie" class="santa-flight"></div>
+  </div>
   <header>
     <div class="wrap nav">
       <a class="logo" href="#"><img src="assets/logo.webp" alt="SiMon Shop" width="70" height="70">SiMon<span>Shop</span></a>
@@ -228,14 +269,6 @@
         </g>
         <circle cx="16" cy="16" r="2.2" fill="#ecc4c4"/>
       </svg>
-      <svg class="hero-decor hero-decor--br" viewBox="0 0 32 32" aria-hidden="true">
-        <g stroke="#ecc4c4" stroke-width="2.2" stroke-linecap="round" fill="none">
-          <line x1="16" y1="4" x2="16" y2="28"/>
-          <line x1="5.6" y1="10" x2="26.4" y2="22"/>
-          <line x1="26.4" y1="10" x2="5.6" y2="22"/>
-        </g>
-        <circle cx="16" cy="16" r="2.2" fill="#cde0d5"/>
-      </svg>
       <div class="hero-inner">
         <h1>Mở túi, trộn đều, <em>ăn liền</em> tay!</h1>
         <div class="tag">
@@ -251,6 +284,7 @@
         </div>
         <p>Bánh tráng mới từ xưởng, dẻo ngon cùng sốt đậm đà, topping đầy đủ – chuẩn vị trong từng túi!</p>
       </div>
+      <div id="reindeer-lottie" class="hero-reindeer" aria-hidden="true"></div>
     </section>
 
     <section id="san-pham" class="section wrap">
@@ -433,6 +467,81 @@
     });
     // Bấm nền tối để đóng (Esc do <dialog> tự xử lý).
     lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+    // Lottie Noel: tuần lộc cố định trong hero + ông già Noel bay ngẫu nhiên ở nền.
+    const randomBetween = (min, max) => min + Math.random() * (max - min);
+
+    function initReindeerLottie(reducedMotion) {
+      const el = document.getElementById("reindeer-lottie");
+      if (!el || !window.lottie) return;
+      const anim = window.lottie.loadAnimation({
+        container: el,
+        renderer: "svg",
+        loop: !reducedMotion,
+        autoplay: !reducedMotion,
+        path: "assets/reindeer.json",
+        rendererSettings: { preserveAspectRatio: "xMidYMax meet" },
+      });
+      if (reducedMotion) {
+        anim.addEventListener("DOMLoaded", () => anim.goToAndStop(45, true));
+      }
+    }
+
+    function initSantaBackground(reducedMotion) {
+      const el = document.getElementById("santa-lottie");
+      if (!el || !window.lottie || reducedMotion) return;
+      const anim = window.lottie.loadAnimation({
+        container: el,
+        renderer: "svg",
+        loop: false,
+        autoplay: false,
+        path: "assets/santa.json",
+        rendererSettings: { preserveAspectRatio: "xMidYMid meet" },
+      });
+      let timerId = null;
+
+      const scheduleFlight = (minMs, maxMs) => {
+        clearTimeout(timerId);
+        if (document.hidden) return;
+        timerId = setTimeout(launchFlight, randomBetween(minMs, maxMs));
+      };
+
+      const launchFlight = () => {
+        if (document.hidden) return;
+        const topVh = randomBetween(16, 76).toFixed(1);
+        const dir = Math.random() < 0.5 ? 1 : -1;
+        const scale = randomBetween(0.86, 1.12).toFixed(2);
+        el.style.top = `${topVh}vh`;
+        el.style.transform = `translate(-50%, -50%) scaleX(${dir}) scale(${scale})`;
+        el.classList.add("is-flying");
+        anim.setSpeed(randomBetween(0.5, 0.78));
+        anim.playSegments([0, 68], true);
+      };
+
+      anim.addEventListener("DOMLoaded", () => scheduleFlight(1200, 2400));
+      anim.addEventListener("complete", () => {
+        el.classList.remove("is-flying");
+        scheduleFlight(5500, 13000);
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          clearTimeout(timerId);
+          anim.pause();
+        } else if (el.classList.contains("is-flying")) {
+          anim.play();
+        } else {
+          scheduleFlight(2000, 5000);
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        initReindeerLottie(reducedMotion);
+        initSantaBackground(reducedMotion);
+      } catch (_) {}
+    });
   </script>
 </body>
 </html>
