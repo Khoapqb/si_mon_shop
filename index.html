@@ -168,11 +168,14 @@
     .footer-inner { display: block; line-height: 1.5; }
     .footer-ico { display: inline-block; vertical-align: -2px; margin-right: 6px; }
 
+    @media (max-width: 780px) {
+      .hero-decor--bl, .hero-decor--br { display: none; }
+      .contact-card { padding: 52px 56px 36px; }
+    }
     @media (max-width: 640px) {
       .nav-links a:not(.btn) { display: none; }
       .hero { padding: 36px 0 24px; }
       .hero-decor--tl, .hero-decor--tr { width: 36px; height: 36px; top: 8px; }
-      .hero-decor--bl, .hero-decor--br { display: none; }
       .contact-card { padding: 38px 16px 28px; }
       .contact-decor { width: 24px; height: 24px; top: 10px; }
     }
