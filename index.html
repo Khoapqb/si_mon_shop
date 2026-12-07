@@ -11,14 +11,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&subset=vietnamese&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fbf3e6;
+      --bg: #f7fbf8;
       --surface: #ffffff;
-      --ink: #2b1d12;
-      --muted: #7a6656;
-      --brand: #e0531f;
-      --brand-dark: #b83f12;
-      --accent: #4f9a2c;
-      --line: #efe0cb;
+      --surface-soft: #ecf4ef;
+      --ink: #172b22;
+      --muted: #445c51;
+      --brand: #c42b2b;
+      --brand-dark: #9e1f1f;
+      --pine: #1e6b47;
+      --pine-dark: #155235;
+      --tag-bg: #fde8e8;
+      --tag-line: #f5c6c6;
+      --gold: #d49b27;
+      --line: #d6e6dc;
+      --decor-mint: #cde0d5;
+      --decor-berry: #ecc4c4;
       --radius: 18px;
     }
     * { box-sizing: border-box; }
@@ -37,13 +44,14 @@
     /* Header */
     header {
       position: sticky; top: 0; z-index: 10;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      background: rgba(247, 251, 248, 0.94);
       backdrop-filter: blur(8px);
+      border-top: 4px solid var(--brand);
       border-bottom: 1px solid var(--line);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 8px 0; }
     .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.02em; }
-    .logo img { height: 70px; width: 70px; border-radius: 50%; object-fit: cover; }
+    .logo img { height: 70px; width: 70px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); }
     .logo span { color: var(--brand); }
     .nav-links { display: flex; gap: 24px; align-items: center; }
     .nav-links a { text-decoration: none; font-weight: 500; color: var(--muted); }
@@ -55,14 +63,25 @@
       text-decoration: none; cursor: pointer; transition: background .2s, transform .2s;
     }
     .btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
-    .btn-ghost { background: transparent; color: var(--ink) !important; border: 1.5px solid var(--ink); }
-    .btn-ghost:hover { background: var(--ink); color: #fff !important; }
+    .btn-ghost { background: var(--surface); color: var(--pine-dark) !important; border: 1.5px solid var(--pine); }
+    .btn-ghost:hover { background: var(--pine); color: #fff !important; }
 
     /* Hero */
-    .hero { padding: 48px 0 28px; text-align: center; }
+    .hero { position: relative; padding: 52px 0 32px; text-align: center; overflow: hidden; }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-decor {
+      position: absolute; pointer-events: none; z-index: 0;
+    }
+    .hero-decor--tl { top: 14px; left: 8px; width: 52px; height: 52px; }
+    .hero-decor--tr { top: 16px; right: 8px; width: 56px; height: 56px; }
+    .hero-decor--bl { bottom: 8px; left: 56px; width: 32px; height: 32px; }
+    .hero-decor--br { bottom: 10px; right: 56px; width: 30px; height: 30px; }
     .tag {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      background: #fde3d4; color: var(--brand-dark); font-weight: 600; font-size: .85rem;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--tag-bg); color: var(--brand-dark);
+      border: 1px solid var(--tag-line);
+      font-weight: 600; font-size: .85rem;
     }
     .hero h1 {
       font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.12; letter-spacing: -0.03em;
@@ -70,12 +89,13 @@
     }
     .hero h1 em { font-style: normal; color: var(--brand); }
     .hero .vegan { display: inline-block; margin: 0 0 14px; padding: 6px 18px; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 800; font-size: 1.15rem; }
-    .hero p { color: var(--muted); max-width: 52ch; margin: 0 auto; font-size: 1.05rem; }
+    .hero p { color: var(--muted); max-width: 52ch; margin: 14px auto 0; font-size: 1.05rem; }
 
     /* Products */
     .section { padding: 32px 0 64px; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
-    .section-head h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; }
+    .section-head h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: 10px; }
+    .section-ico { flex-shrink: 0; }
     .section-head p { margin: 0; color: var(--muted); }
     .grid {
       display: grid; gap: 22px;
@@ -84,17 +104,17 @@
     .card {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
       overflow: hidden; display: flex; flex-direction: column;
-      transition: transform .25s, box-shadow .25s;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
     }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px -18px rgba(90, 50, 20, .35); }
-    .card-media { position: relative; aspect-ratio: 1; background: #f3e8d8 }
+    .card:hover { transform: translateY(-4px); border-color: #b7d2c1; box-shadow: 0 16px 32px -18px rgba(23, 43, 34, .22); }
+    .card-media { position: relative; aspect-ratio: 1; background: var(--surface-soft); }
     .card-media img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
     #lightbox { border: 0; outline: none; padding: 0; background: none; max-width: 94vw; max-height: 94vh; overflow: visible; }
-    #lightbox::backdrop { background: rgba(0,0,0,.8); }
+    #lightbox::backdrop { background: rgba(12, 24, 19, .82); }
     #lightbox img { display: block; border: 0; outline: none; max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 14px; }
     .badge {
       position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px;
-      background: var(--brand); color: #fff; font-size: .78rem; font-weight: 600;
+      background: var(--pine); color: #fff; font-size: .78rem; font-weight: 600;
     }
     .promo-flag {
       position: absolute; top: 0; right: 12px; z-index: 1;
@@ -107,16 +127,19 @@
     .card-body h3 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
     .card-body p { margin: 0; color: var(--muted); font-size: .93rem; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-    .chip { font-size: .76rem; padding: 3px 9px; border-radius: 999px; background: #f6ecdd; color: var(--muted); }
+    .chip { font-size: .76rem; padding: 3px 9px; border-radius: 999px; background: var(--surface-soft); color: var(--muted); border: 1px solid var(--line); }
     .card-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 10px; }
     .price { font-weight: 700; font-size: 1.1rem; color: var(--brand-dark); }
     .card-foot .btn { padding: 8px 16px; font-size: .9rem; }
 
-    /* Why us */
+    /* Care & Why us */
     .care-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .care-item { padding: 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+    .care-item {
+      padding: 20px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--pine);
+    }
     .care-item .ico { font-size: 1.8rem; }
-    .care-item p { margin: 8px 0 0; color: var(--muted); font-size: .95rem; }
+    .care-item p { margin: 0; color: var(--muted); font-size: .95rem; }
     .why { background: var(--surface); border-block: 1px solid var(--line); }
     .why-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
     .why-item { padding: 20px; border-radius: var(--radius); background: var(--bg); }
@@ -126,15 +149,32 @@
 
     /* Contact */
     .contact { text-align: center; }
-    .contact h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); }
-    .contact p { color: var(--muted); margin: 0 0 20px; }
-    .contact-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .contact-card {
+      position: relative; overflow: hidden;
+      padding: 36px 24px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--brand);
+    }
+    .contact-decor { position: absolute; pointer-events: none; top: 14px; width: 34px; height: 34px; }
+    .contact-decor--left { left: 16px; }
+    .contact-decor--right { right: 16px; }
+    .contact h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); position: relative; }
+    .contact p { color: var(--muted); margin: 0 0 20px; position: relative; }
+    .contact-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
 
-    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .88rem; text-align: center; }
+    footer {
+      border-top: 1px solid var(--line); background: var(--surface);
+      padding: 24px 0; color: var(--muted); font-size: .88rem; text-align: center;
+    }
+    .footer-inner { display: block; line-height: 1.5; }
+    .footer-ico { display: inline-block; vertical-align: -2px; margin-right: 6px; }
 
     @media (max-width: 640px) {
       .nav-links a:not(.btn) { display: none; }
-      .hero { padding-top: 32px; }
+      .hero { padding: 36px 0 24px; }
+      .hero-decor--tl, .hero-decor--tr { width: 36px; height: 36px; top: 8px; }
+      .hero-decor--bl, .hero-decor--br { display: none; }
+      .contact-card { padding: 38px 16px 28px; }
+      .contact-decor { width: 24px; height: 24px; top: 10px; }
     }
   </style>
 </head>
@@ -151,21 +191,88 @@
 
   <main>
     <section class="hero wrap">
-      <h1>Mở túi, trộn đều, <em>ăn liền</em> tay!</h1>
-      <div class="tag">Bánh mới làm – Chốt đơn mới lấy</div>
-      <p>Bánh tráng mới từ xưởng, dẻo ngon cùng sốt đậm đà, topping đầy đủ – chuẩn vị trong từng túi!</p>
+      <svg class="hero-decor hero-decor--tl" viewBox="0 0 64 64" aria-hidden="true">
+        <g stroke="#c6dcd0" stroke-width="3" stroke-linecap="round" fill="none">
+          <line x1="32" y1="6" x2="32" y2="58"/>
+          <line x1="9.5" y1="19" x2="54.5" y2="45"/>
+          <line x1="54.5" y1="19" x2="9.5" y2="45"/>
+          <polyline points="24,14 32,21 40,14"/>
+          <polyline points="24,50 32,43 40,50"/>
+          <polyline points="14,26 22,26 18,18"/>
+          <polyline points="46,18 42,26 50,26"/>
+          <polyline points="14,38 22,38 18,46"/>
+          <polyline points="46,46 42,38 50,38"/>
+        </g>
+        <circle cx="32" cy="32" r="3.5" fill="#ecc4c4"/>
+      </svg>
+      <svg class="hero-decor hero-decor--tr" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 30 C27 24 22 25 18 22 C16 17 12 16 11 11 C17 12 20 10 24 14 C28 16 30 22 32 30 Z" fill="#bdd8c8"/>
+        <path d="M32 30 C37 24 42 25 46 22 C48 17 52 16 53 11 C47 12 44 10 40 14 C36 16 34 22 32 30 Z" fill="#a8cbb7"/>
+        <circle cx="28" cy="36" r="4.2" fill="#e5a6a6"/>
+        <circle cx="36" cy="36" r="4.2" fill="#e5a6a6"/>
+        <circle cx="32" cy="30.5" r="4.2" fill="#db8c8c"/>
+      </svg>
+      <svg class="hero-decor hero-decor--bl" viewBox="0 0 32 32" aria-hidden="true">
+        <g stroke="#cde0d5" stroke-width="2.2" stroke-linecap="round" fill="none">
+          <line x1="16" y1="4" x2="16" y2="28"/>
+          <line x1="5.6" y1="10" x2="26.4" y2="22"/>
+          <line x1="26.4" y1="10" x2="5.6" y2="22"/>
+        </g>
+        <circle cx="16" cy="16" r="2.2" fill="#ecc4c4"/>
+      </svg>
+      <svg class="hero-decor hero-decor--br" viewBox="0 0 32 32" aria-hidden="true">
+        <g stroke="#ecc4c4" stroke-width="2.2" stroke-linecap="round" fill="none">
+          <line x1="16" y1="4" x2="16" y2="28"/>
+          <line x1="5.6" y1="10" x2="26.4" y2="22"/>
+          <line x1="26.4" y1="10" x2="5.6" y2="22"/>
+        </g>
+        <circle cx="16" cy="16" r="2.2" fill="#cde0d5"/>
+      </svg>
+      <div class="hero-inner">
+        <h1>Mở túi, trộn đều, <em>ăn liền</em> tay!</h1>
+        <div class="tag">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <g stroke="#1e6b47" stroke-width="2" stroke-linecap="round" fill="none">
+              <line x1="12" y1="2.5" x2="12" y2="21.5"/>
+              <line x1="3.8" y1="7.25" x2="20.2" y2="16.75"/>
+              <line x1="20.2" y1="7.25" x2="3.8" y2="16.75"/>
+            </g>
+            <circle cx="12" cy="12" r="2" fill="#c42b2b"/>
+          </svg>
+          <span>Bánh mới làm – Chốt đơn mới lấy</span>
+        </div>
+        <p>Bánh tráng mới từ xưởng, dẻo ngon cùng sốt đậm đà, topping đầy đủ – chuẩn vị trong từng túi!</p>
+      </div>
     </section>
 
     <section id="san-pham" class="section wrap">
       <div class="section-head">
-        <h2>Sản phẩm của SiMon</h2>
+        <h2>
+          <svg class="section-ico" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+            <polygon points="14,3 22,13 18,13 24,21 4,21 10,13 6,13" fill="#1e6b47"/>
+            <rect x="12" y="21" width="4" height="4" rx="1" fill="#9e1f1f"/>
+          </svg>
+          Sản phẩm của SiMon
+        </h2>
         <p>Bánh tráng và top mỡ – chọn món bạn mê nhất</p>
       </div>
       <div class="grid" id="product-grid"></div>
     </section>
 
     <section id="bao-quan" class="section wrap">
-      <div class="section-head"><h2>Cách bảo quản bánh tráng</h2></div>
+      <div class="section-head">
+        <h2>
+          <svg class="section-ico" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+            <g stroke="#1e6b47" stroke-width="2.2" stroke-linecap="round" fill="none">
+              <line x1="14" y1="3" x2="14" y2="25"/>
+              <line x1="4.5" y1="8.5" x2="23.5" y2="19.5"/>
+              <line x1="23.5" y1="8.5" x2="4.5" y2="19.5"/>
+            </g>
+            <circle cx="14" cy="14" r="2.6" fill="#c42b2b"/>
+          </svg>
+          Cách bảo quản bánh tráng
+        </h2>
+      </div>
       <div class="care-grid">
         <div class="care-item"><p>Bánh để được 10-15 ngày nhiệt độ thoáng mát, 1-2 tháng trong tủ lạnh.</p></div>
         <div class="care-item"><p>Bánh vò trực tiếp trong bịch sẽ thấm và ngon hơn trong tô/thau.</p></div>
@@ -175,18 +282,40 @@
     </section>
 
     <section id="lien-he" class="section wrap contact">
-      <h2>Mún dứt 1 bịch rồi phải không? Đặt ngay!</h2>
-      <p>Nhắn tin cho SiMon để đặt hàng.</p>
-      <div class="contact-actions">
-        <a class="btn" href="tel:0356589799">📞 Gọi 0356 589 799</a>
-        <a class="btn btn-ghost" href="https://zalo.me/0356589799" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
-        <a class="btn btn-ghost" href="https://www.facebook.com/tran.huyen.631290" target="_blank" rel="noopener">ⓕ Facebook</a>
+      <div class="contact-card">
+        <svg class="contact-decor contact-decor--left" viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M18 20 C11 17 6 12 6 7 C11 7 15 10 18 16 Z" fill="#cde0d5"/>
+          <path d="M18 20 C25 17 30 12 30 7 C25 7 21 10 18 16 Z" fill="#b7d2c2"/>
+          <circle cx="15" cy="22" r="3" fill="#c42b2b"/>
+          <circle cx="21" cy="22" r="3" fill="#c42b2b"/>
+          <circle cx="18" cy="18" r="3" fill="#9e1f1f"/>
+        </svg>
+        <svg class="contact-decor contact-decor--right" viewBox="0 0 36 36" aria-hidden="true">
+          <g stroke="#cde0d5" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <line x1="18" y1="5" x2="18" y2="31"/>
+            <line x1="6.7" y1="11.5" x2="29.3" y2="24.5"/>
+            <line x1="29.3" y1="11.5" x2="6.7" y2="24.5"/>
+          </g>
+          <circle cx="18" cy="18" r="2.5" fill="#ecc4c4"/>
+        </svg>
+        <h2>Mún dứt 1 bịch rồi phải không? Đặt ngay!</h2>
+        <p>Nhắn tin cho SiMon để đặt hàng.</p>
+        <div class="contact-actions">
+          <a class="btn" href="tel:0356589799">📞 Gọi 0356 589 799</a>
+          <a class="btn btn-ghost" href="https://zalo.me/0356589799" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
+          <a class="btn btn-ghost" href="https://www.facebook.com/tran.huyen.631290" target="_blank" rel="noopener">ⓕ Facebook</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">© 2026 SiMon Shop · Bánh tráng trộn ngon mỗi ngày</div>
+    <div class="wrap footer-inner">
+      <svg class="footer-ico" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+        <polygon points="10,2 16,9 13,9 17,15 3,15 7,9 4,9" fill="#1e6b47"/>
+        <rect x="8.8" y="15" width="2.4" height="3" fill="#9e1f1f"/>
+      </svg><span>© 2026 SiMon Shop · Bánh tráng trộn ngon mỗi ngày</span>
+    </div>
   </footer>
 
   <dialog id="lightbox"><img alt=""></dialog>
