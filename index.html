@@ -12,21 +12,20 @@
   <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie_light.min.js" defer></script>
   <style>
     :root {
-      --bg: #f7fbf8;
+      --bg: #fff9f2;
       --surface: #ffffff;
-      --surface-soft: #ecf4ef;
-      --ink: #172b22;
-      --muted: #445c51;
-      --brand: #c42b2b;
-      --brand-dark: #9e1f1f;
-      --pine: #1e6b47;
-      --pine-dark: #155235;
-      --tag-bg: #fde8e8;
-      --tag-line: #f5c6c6;
-      --gold: #d49b27;
-      --line: #d6e6dc;
-      --decor-mint: #cde0d5;
-      --decor-berry: #ecc4c4;
+      --surface-soft: #fef1e6;
+      --ink: #3b1212;
+      --muted: #6e3b36;
+      --brand: #d92027;
+      --brand-deep: #cf1b22;
+      --brand-dark: #b3141b;
+      --gold: #f5b800;
+      --gold-soft: #fff3d1;
+      --gold-line: #f2c94c;
+      --gold-ink: #4a0e0e;
+      --gold-text: #fff0a8;
+      --line: #f0d5c4;
       --radius: 18px;
     }
     * { box-sizing: border-box; }
@@ -61,18 +60,18 @@
     /* Header */
     header {
       position: sticky; top: 0; z-index: 10;
-      background: rgba(247, 251, 248, 0.94);
+      background: rgba(207, 27, 34, 0.97);
       backdrop-filter: blur(8px);
-      border-top: 4px solid var(--brand);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 3px solid var(--gold);
+      color: #fff;
     }
     .nav { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 8px 0; }
-    .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.02em; }
-    .logo img { height: 70px; width: 70px; border-radius: 50%; object-fit: cover; border: 2px solid var(--line); }
-    .logo span { color: var(--brand); }
+    .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.35rem; text-decoration: none; letter-spacing: -0.02em; color: #fff; }
+    .logo img { height: 70px; width: 70px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--gold); background: #fff; }
+    .logo span { color: var(--gold-text); }
     .nav-links { display: flex; gap: 24px; align-items: center; }
-    .nav-links a { text-decoration: none; font-weight: 500; color: var(--muted); }
-    .nav-links a:hover { color: var(--ink); }
+    .nav-links a { text-decoration: none; font-weight: 500; color: #fff5de; }
+    .nav-links a:hover { color: var(--gold-text); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 20px; border-radius: 999px; border: 0;
@@ -80,8 +79,12 @@
       text-decoration: none; cursor: pointer; transition: background .2s, transform .2s;
     }
     .btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
-    .btn-ghost { background: var(--surface); color: var(--pine-dark) !important; border: 1.5px solid var(--pine); }
-    .btn-ghost:hover { background: var(--pine); color: #fff !important; }
+    .btn-gold {
+      background: var(--gold); color: var(--gold-ink) !important; font-weight: 700;
+    }
+    .btn-gold:hover { background: #ffca28; color: var(--gold-ink) !important; }
+    .btn-ghost { background: var(--surface); color: var(--brand-dark) !important; border: 1.5px solid var(--brand); }
+    .btn-ghost:hover { background: var(--brand); color: #fff !important; }
 
     /* Hero */
     .hero { position: relative; padding: 52px 0 32px; text-align: center; overflow: hidden; }
@@ -89,15 +92,15 @@
     .hero-decor {
       position: absolute; pointer-events: none; z-index: 0;
     }
-    .hero-decor--tl { top: 14px; left: 8px; width: 52px; height: 52px; }
-    .hero-decor--tr { top: 16px; right: 8px; width: 56px; height: 56px; }
-    .hero-decor--bl { bottom: 8px; left: 56px; width: 32px; height: 32px; }
-    .hero-decor--br { bottom: 10px; right: 56px; width: 30px; height: 30px; }
+    .hero-decor--tl { top: 12px; left: 8px; width: 58px; height: 58px; }
+    .hero-decor--tr { top: 14px; right: 8px; width: 62px; height: 62px; }
+    .hero-decor--bl { bottom: 8px; left: 56px; width: 34px; height: 34px; }
+    .hero-decor--br { bottom: 10px; right: 56px; width: 34px; height: 34px; }
     .tag {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 14px; border-radius: 999px;
-      background: var(--tag-bg); color: var(--brand-dark);
-      border: 1px solid var(--tag-line);
+      background: var(--gold-soft); color: #9e1419;
+      border: 1.5px solid var(--gold-line);
       font-weight: 600; font-size: .85rem;
     }
     .hero h1 {
@@ -123,15 +126,15 @@
       overflow: hidden; display: flex; flex-direction: column;
       transition: transform .25s, box-shadow .25s, border-color .25s;
     }
-    .card:hover { transform: translateY(-4px); border-color: #b7d2c1; box-shadow: 0 16px 32px -18px rgba(23, 43, 34, .22); }
+    .card:hover { transform: translateY(-4px); border-color: #e6958e; box-shadow: 0 16px 32px -18px rgba(179, 20, 27, .24); }
     .card-media { position: relative; aspect-ratio: 1; background: var(--surface-soft); }
     .card-media img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
     #lightbox { border: 0; outline: none; padding: 0; background: none; max-width: 94vw; max-height: 94vh; overflow: visible; }
-    #lightbox::backdrop { background: rgba(12, 24, 19, .82); }
+    #lightbox::backdrop { background: rgba(40, 10, 12, .82); }
     #lightbox img { display: block; border: 0; outline: none; max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 14px; }
     .badge {
       position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px;
-      background: var(--pine); color: #fff; font-size: .78rem; font-weight: 600;
+      background: var(--gold); color: var(--gold-ink); font-size: .78rem; font-weight: 700;
     }
     .promo-flag {
       position: absolute; top: 0; right: 12px; z-index: 1;
@@ -153,7 +156,7 @@
     .care-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
     .care-item {
       padding: 20px; border-radius: var(--radius);
-      background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--pine);
+      background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--brand);
     }
     .care-item .ico { font-size: 1.8rem; }
     .care-item p { margin: 0; color: var(--muted); font-size: .95rem; }
@@ -168,18 +171,26 @@
     .contact { text-align: center; }
     .contact-card {
       position: relative; overflow: hidden;
-      padding: 36px 24px; border-radius: var(--radius);
-      background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--brand);
+      padding: 40px 24px; border-radius: var(--radius);
+      background: var(--brand-deep); color: #fff;
+      border: 2px solid var(--gold);
+      box-shadow: inset 0 0 0 4px var(--brand-deep), inset 0 0 0 5px rgba(255, 224, 130, 0.55);
     }
-    .contact-decor { position: absolute; pointer-events: none; top: 14px; width: 34px; height: 34px; }
-    .contact-decor--left { left: 16px; }
-    .contact-decor--right { right: 16px; }
-    .contact h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); position: relative; }
-    .contact p { color: var(--muted); margin: 0 0 20px; position: relative; }
+    .contact-decor { position: absolute; pointer-events: none; top: 16px; width: 36px; height: 36px; }
+    .contact-decor--left { left: 18px; }
+    .contact-decor--right { right: 18px; }
+    .contact h2 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2rem); position: relative; color: #fff; }
+    .contact p { color: #fff5de; margin: 0 0 22px; position: relative; }
     .contact-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+    .contact-card .btn-ghost {
+      background: #fff; color: var(--brand-dark) !important; border: 1.5px solid var(--gold);
+    }
+    .contact-card .btn-ghost:hover {
+      background: var(--gold-soft); color: var(--gold-ink) !important;
+    }
 
     footer {
-      border-top: 1px solid var(--line); background: var(--surface);
+      border-top: 3px solid var(--brand); background: var(--surface);
       padding: 24px 0; color: var(--muted); font-size: .88rem; text-align: center;
     }
     .footer-inner { display: block; line-height: 1.5; }
@@ -213,60 +224,85 @@
       <a class="logo" href="#"><img src="assets/logo.webp" alt="SiMon Shop" width="70" height="70">SiMon<span>Shop</span></a>
       <nav class="nav-links">
         <a href="#san-pham">Sản phẩm</a>
-        <a class="btn" href="#lien-he">Đặt hàng</a>
+        <a class="btn btn-gold" href="#lien-he">Đặt hàng</a>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero wrap">
+      <!-- Đèn lồng đỏ Tết -->
       <svg class="hero-decor hero-decor--tl" viewBox="0 0 64 64" aria-hidden="true">
-        <g stroke="#c6dcd0" stroke-width="3" stroke-linecap="round" fill="none">
-          <line x1="32" y1="6" x2="32" y2="58"/>
-          <line x1="9.5" y1="19" x2="54.5" y2="45"/>
-          <line x1="54.5" y1="19" x2="9.5" y2="45"/>
-          <polyline points="24,14 32,21 40,14"/>
-          <polyline points="24,50 32,43 40,50"/>
-          <polyline points="14,26 22,26 18,18"/>
-          <polyline points="46,18 42,26 50,26"/>
-          <polyline points="14,38 22,38 18,46"/>
-          <polyline points="46,46 42,38 50,38"/>
-        </g>
-        <circle cx="32" cy="32" r="3.5" fill="#ecc4c4"/>
+        <line x1="32" y1="2" x2="32" y2="10" stroke="#c88a00" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="24" y="10" width="16" height="4" rx="2" fill="#f5b800"/>
+        <ellipse cx="32" cy="28" rx="17" ry="14" fill="#d92027"/>
+        <ellipse cx="32" cy="28" rx="10" ry="14" fill="none" stroke="#f5b800" stroke-width="1.6" opacity="0.8"/>
+        <line x1="32" y1="14" x2="32" y2="42" stroke="#f5b800" stroke-width="1.6" opacity="0.8"/>
+        <rect x="24" y="42" width="16" height="4" rx="2" fill="#f5b800"/>
+        <circle cx="32" cy="48.5" r="2.3" fill="#d92027"/>
+        <line x1="32" y1="51" x2="32" y2="61" stroke="#f5b800" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="29" y1="51" x2="27.5" y2="59.5" stroke="#d92027" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="35" y1="51" x2="36.5" y2="59.5" stroke="#d92027" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
+      <!-- Cành hoa mai vàng & nụ đào -->
       <svg class="hero-decor hero-decor--tr" viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M32 30 C27 24 22 25 18 22 C16 17 12 16 11 11 C17 12 20 10 24 14 C28 16 30 22 32 30 Z" fill="#bdd8c8"/>
-        <path d="M32 30 C37 24 42 25 46 22 C48 17 52 16 53 11 C47 12 44 10 40 14 C36 16 34 22 32 30 Z" fill="#a8cbb7"/>
-        <circle cx="28" cy="36" r="4.2" fill="#e5a6a6"/>
-        <circle cx="36" cy="36" r="4.2" fill="#e5a6a6"/>
-        <circle cx="32" cy="30.5" r="4.2" fill="#db8c8c"/>
-      </svg>
-      <svg class="hero-decor hero-decor--bl" viewBox="0 0 32 32" aria-hidden="true">
-        <g stroke="#cde0d5" stroke-width="2.2" stroke-linecap="round" fill="none">
-          <line x1="16" y1="4" x2="16" y2="28"/>
-          <line x1="5.6" y1="10" x2="26.4" y2="22"/>
-          <line x1="26.4" y1="10" x2="5.6" y2="22"/>
+        <path d="M58 10 C45 16 34 24 22 36" stroke="#9c5a34" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <path d="M40 21 C40 14 44 10 49 7" stroke="#9c5a34" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M31 28 C25 25 20 26 16 29 C21 32 27 32 31 28 Z" fill="#5da665"/>
+        <!-- Hoa mai lớn -->
+        <g transform="translate(23,36)">
+          <circle cx="0" cy="-7" r="5" fill="#f5b800"/>
+          <circle cx="6.7" cy="-2.2" r="5" fill="#ffca28"/>
+          <circle cx="4.1" cy="5.7" r="5" fill="#f5b800"/>
+          <circle cx="-4.1" cy="5.7" r="5" fill="#ffca28"/>
+          <circle cx="-6.7" cy="-2.2" r="5" fill="#f5b800"/>
+          <circle cx="0" cy="0" r="3" fill="#d92027"/>
         </g>
-        <circle cx="16" cy="16" r="2.2" fill="#ecc4c4"/>
-      </svg>
-      <svg class="hero-decor hero-decor--br" viewBox="0 0 32 32" aria-hidden="true">
-        <g stroke="#ecc4c4" stroke-width="2.2" stroke-linecap="round" fill="none">
-          <line x1="16" y1="4" x2="16" y2="28"/>
-          <line x1="5.6" y1="10" x2="26.4" y2="22"/>
-          <line x1="26.4" y1="10" x2="5.6" y2="22"/>
+        <!-- Hoa mai nhỏ -->
+        <g transform="translate(46,16) scale(0.72)">
+          <circle cx="0" cy="-7" r="5" fill="#ffca28"/>
+          <circle cx="6.7" cy="-2.2" r="5" fill="#f5b800"/>
+          <circle cx="4.1" cy="5.7" r="5" fill="#ffca28"/>
+          <circle cx="-4.1" cy="5.7" r="5" fill="#f5b800"/>
+          <circle cx="-6.7" cy="-2.2" r="5" fill="#ffca28"/>
+          <circle cx="0" cy="0" r="3" fill="#d92027"/>
         </g>
-        <circle cx="16" cy="16" r="2.2" fill="#cde0d5"/>
+        <circle cx="45" cy="36" r="3.4" fill="#f48ca0"/>
+      </svg>
+      <!-- Hoa mai vàng nhỏ -->
+      <svg class="hero-decor hero-decor--bl" viewBox="0 0 36 36" aria-hidden="true">
+        <g transform="translate(18,18)">
+          <circle cx="0" cy="-7.2" r="5" fill="#f5b800"/>
+          <circle cx="6.8" cy="-2.2" r="5" fill="#ffca28"/>
+          <circle cx="4.2" cy="5.8" r="5" fill="#f5b800"/>
+          <circle cx="-4.2" cy="5.8" r="5" fill="#ffca28"/>
+          <circle cx="-6.8" cy="-2.2" r="5" fill="#f5b800"/>
+          <circle cx="0" cy="0" r="2.8" fill="#d92027"/>
+        </g>
+      </svg>
+      <!-- Hoa đào hồng nhỏ -->
+      <svg class="hero-decor hero-decor--br" viewBox="0 0 36 36" aria-hidden="true">
+        <g transform="translate(18,18)">
+          <circle cx="0" cy="-7.2" r="5" fill="#f7a8b8"/>
+          <circle cx="6.8" cy="-2.2" r="5" fill="#f48ca0"/>
+          <circle cx="4.2" cy="5.8" r="5" fill="#f7a8b8"/>
+          <circle cx="-4.2" cy="5.8" r="5" fill="#f48ca0"/>
+          <circle cx="-6.8" cy="-2.2" r="5" fill="#f7a8b8"/>
+          <circle cx="0" cy="0" r="2.8" fill="#f5b800"/>
+        </g>
       </svg>
       <div class="hero-inner">
         <h1>Mở túi, trộn đều, <em>ăn liền</em> tay!</h1>
         <div class="tag">
           <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-            <g stroke="#1e6b47" stroke-width="2" stroke-linecap="round" fill="none">
-              <line x1="12" y1="2.5" x2="12" y2="21.5"/>
-              <line x1="3.8" y1="7.25" x2="20.2" y2="16.75"/>
-              <line x1="20.2" y1="7.25" x2="3.8" y2="16.75"/>
+            <g transform="translate(12,12)">
+              <circle cx="0" cy="-5.2" r="3.6" fill="#e5a000"/>
+              <circle cx="5" cy="-1.6" r="3.6" fill="#f5b800"/>
+              <circle cx="3.1" cy="4.2" r="3.6" fill="#e5a000"/>
+              <circle cx="-3.1" cy="4.2" r="3.6" fill="#f5b800"/>
+              <circle cx="-5" cy="-1.6" r="3.6" fill="#e5a000"/>
+              <circle cx="0" cy="0" r="2" fill="#d92027"/>
             </g>
-            <circle cx="12" cy="12" r="2" fill="#c42b2b"/>
           </svg>
           <span>Bánh mới làm – Chốt đơn mới lấy</span>
         </div>
@@ -278,8 +314,12 @@
       <div class="section-head">
         <h2>
           <svg class="section-ico" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
-            <polygon points="14,3 22,13 18,13 24,21 4,21 10,13 6,13" fill="#1e6b47"/>
-            <rect x="12" y="21" width="4" height="4" rx="1" fill="#9e1f1f"/>
+            <line x1="14" y1="1.5" x2="14" y2="5" stroke="#c88a00" stroke-width="2" stroke-linecap="round"/>
+            <rect x="10" y="5" width="8" height="2.4" rx="1.2" fill="#f5b800"/>
+            <ellipse cx="14" cy="13.5" rx="8.5" ry="6.8" fill="#d92027"/>
+            <ellipse cx="14" cy="13.5" rx="4.5" ry="6.8" fill="none" stroke="#f5b800" stroke-width="1.2"/>
+            <rect x="10" y="19.8" width="8" height="2.4" rx="1.2" fill="#f5b800"/>
+            <line x1="14" y1="22.5" x2="14" y2="26.5" stroke="#d92027" stroke-width="2" stroke-linecap="round"/>
           </svg>
           Sản phẩm của SiMon
         </h2>
@@ -292,12 +332,14 @@
       <div class="section-head">
         <h2>
           <svg class="section-ico" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
-            <g stroke="#1e6b47" stroke-width="2.2" stroke-linecap="round" fill="none">
-              <line x1="14" y1="3" x2="14" y2="25"/>
-              <line x1="4.5" y1="8.5" x2="23.5" y2="19.5"/>
-              <line x1="23.5" y1="8.5" x2="4.5" y2="19.5"/>
+            <g transform="translate(14,14)">
+              <circle cx="0" cy="-6.2" r="4.3" fill="#f5b800"/>
+              <circle cx="5.9" cy="-1.9" r="4.3" fill="#ffca28"/>
+              <circle cx="3.6" cy="5" r="4.3" fill="#f5b800"/>
+              <circle cx="-3.6" cy="5" r="4.3" fill="#ffca28"/>
+              <circle cx="-5.9" cy="-1.9" r="4.3" fill="#f5b800"/>
+              <circle cx="0" cy="0" r="2.5" fill="#d92027"/>
             </g>
-            <circle cx="14" cy="14" r="2.6" fill="#c42b2b"/>
           </svg>
           Cách bảo quản bánh tráng
         </h2>
@@ -313,24 +355,24 @@
     <section id="lien-he" class="section wrap contact">
       <div class="contact-card">
         <svg class="contact-decor contact-decor--left" viewBox="0 0 36 36" aria-hidden="true">
-          <path d="M18 20 C11 17 6 12 6 7 C11 7 15 10 18 16 Z" fill="#cde0d5"/>
-          <path d="M18 20 C25 17 30 12 30 7 C25 7 21 10 18 16 Z" fill="#b7d2c2"/>
-          <circle cx="15" cy="22" r="3" fill="#c42b2b"/>
-          <circle cx="21" cy="22" r="3" fill="#c42b2b"/>
-          <circle cx="18" cy="18" r="3" fill="#9e1f1f"/>
+          <g transform="translate(18,18)">
+            <circle cx="0" cy="-7.2" r="5" fill="#ffd24c"/>
+            <circle cx="6.8" cy="-2.2" r="5" fill="#ffe169"/>
+            <circle cx="4.2" cy="5.8" r="5" fill="#ffd24c"/>
+            <circle cx="-4.2" cy="5.8" r="5" fill="#ffe169"/>
+            <circle cx="-6.8" cy="-2.2" r="5" fill="#ffd24c"/>
+            <circle cx="0" cy="0" r="2.8" fill="#cf1b22"/>
+          </g>
         </svg>
         <svg class="contact-decor contact-decor--right" viewBox="0 0 36 36" aria-hidden="true">
-          <g stroke="#cde0d5" stroke-width="2.2" stroke-linecap="round" fill="none">
-            <line x1="18" y1="5" x2="18" y2="31"/>
-            <line x1="6.7" y1="11.5" x2="29.3" y2="24.5"/>
-            <line x1="29.3" y1="11.5" x2="6.7" y2="24.5"/>
-          </g>
-          <circle cx="18" cy="18" r="2.5" fill="#ecc4c4"/>
+          <circle cx="18" cy="18" r="13" fill="none" stroke="#ffd24c" stroke-width="2.8"/>
+          <circle cx="18" cy="18" r="9.2" fill="none" stroke="#ffe169" stroke-width="1.2" opacity="0.85"/>
+          <rect x="14.2" y="14.2" width="7.6" height="7.6" rx="1" fill="none" stroke="#ffd24c" stroke-width="2"/>
         </svg>
         <h2>Mún dứt 1 bịch rồi phải không? Đặt ngay!</h2>
         <p>Nhắn tin cho SiMon để đặt hàng.</p>
         <div class="contact-actions">
-          <a class="btn" href="tel:0356589799">📞 Gọi 0356 589 799</a>
+          <a class="btn btn-gold" href="tel:0356589799">📞 Gọi 0356 589 799</a>
           <a class="btn btn-ghost" href="https://zalo.me/0356589799" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
           <a class="btn btn-ghost" href="https://www.facebook.com/tran.huyen.631290" target="_blank" rel="noopener">ⓕ Facebook</a>
         </div>
@@ -340,9 +382,15 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <svg class="footer-ico" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
-        <polygon points="10,2 16,9 13,9 17,15 3,15 7,9 4,9" fill="#1e6b47"/>
-        <rect x="8.8" y="15" width="2.4" height="3" fill="#9e1f1f"/>
+      <svg class="footer-ico" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+        <g transform="translate(10,10)">
+          <circle cx="0" cy="-4.3" r="3" fill="#f5b800"/>
+          <circle cx="4.1" cy="-1.3" r="3" fill="#ffca28"/>
+          <circle cx="2.5" cy="3.5" r="3" fill="#f5b800"/>
+          <circle cx="-2.5" cy="3.5" r="3" fill="#ffca28"/>
+          <circle cx="-4.1" cy="-1.3" r="3" fill="#f5b800"/>
+          <circle cx="0" cy="0" r="1.7" fill="#d92027"/>
+        </g>
       </svg><span>© 2026 SiMon Shop · Bánh tráng trộn ngon mỗi ngày</span>
     </div>
   </footer>
