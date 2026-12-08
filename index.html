@@ -43,25 +43,20 @@
     .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
     main, footer { position: relative; z-index: 1; }
 
-    /* Background Santa Lottie */
-    .santa-bg {
+    /* Background New Year Fireworks Lottie */
+    .fireworks-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
     }
-    .santa-flight {
+    .firework-burst {
       position: absolute;
-      left: 50%;
-      top: 24vh;
-      width: max(100vw, 680px);
-      aspect-ratio: 2 / 1;
-      opacity: 0;
+      pointer-events: none;
+      opacity: 0.88;
       will-change: transform, opacity;
-      transition: opacity .35s ease;
     }
-    .santa-flight.is-flying { opacity: 0.58; }
 
     /* Header */
     header {
@@ -89,23 +84,15 @@
     .btn-ghost:hover { background: var(--pine); color: #fff !important; }
 
     /* Hero */
-    .hero { position: relative; padding: 52px 0 36px; text-align: center; overflow: hidden; border-bottom: 1px solid var(--line); }
-    .hero-inner { position: relative; z-index: 2; }
+    .hero { position: relative; padding: 52px 0 32px; text-align: center; overflow: hidden; }
+    .hero-inner { position: relative; z-index: 1; }
     .hero-decor {
       position: absolute; pointer-events: none; z-index: 0;
     }
     .hero-decor--tl { top: 14px; left: 8px; width: 52px; height: 52px; }
     .hero-decor--tr { top: 16px; right: 8px; width: 56px; height: 56px; }
-    .hero-decor--bl { bottom: 18px; left: 56px; width: 32px; height: 32px; }
-    .hero-reindeer {
-      position: absolute;
-      right: 20px;
-      bottom: 0;
-      width: 152px;
-      height: 152px;
-      pointer-events: none;
-      z-index: 1;
-    }
+    .hero-decor--bl { bottom: 8px; left: 56px; width: 32px; height: 32px; }
+    .hero-decor--br { bottom: 10px; right: 56px; width: 30px; height: 30px; }
     .tag {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 6px 14px; border-radius: 999px;
@@ -198,19 +185,14 @@
     .footer-inner { display: block; line-height: 1.5; }
     .footer-ico { display: inline-block; vertical-align: -2px; margin-right: 6px; }
 
-    @media (max-width: 979px) {
-      .hero { padding-bottom: 0; }
-      .hero-reindeer { position: static; margin: -12px auto 0; width: 124px; height: 124px; }
-    }
     @media (max-width: 780px) {
-      .hero-decor--bl { display: none; }
+      .hero-decor--bl, .hero-decor--br { display: none; }
       .contact-card { padding: 52px 56px 36px; }
     }
     @media (max-width: 640px) {
       .nav-links a:not(.btn) { display: none; }
-      .hero { padding: 36px 0 0; }
+      .hero { padding: 36px 0 24px; }
       .hero-decor--tl, .hero-decor--tr { width: 36px; height: 36px; top: 8px; }
-      .hero-reindeer { width: 112px; height: 112px; margin-top: -10px; }
       .contact-card { padding: 38px 16px 28px; }
       .contact-decor { width: 24px; height: 24px; top: 10px; }
     }
@@ -220,14 +202,12 @@
       .nav .btn { padding: 9px 14px; font-size: .92rem; white-space: nowrap; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .santa-bg { display: none; }
+      .fireworks-bg { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="santa-bg" aria-hidden="true">
-    <div id="santa-lottie" class="santa-flight"></div>
-  </div>
+  <div id="fireworks-bg" class="fireworks-bg" aria-hidden="true"></div>
   <header>
     <div class="wrap nav">
       <a class="logo" href="#"><img src="assets/logo.webp" alt="SiMon Shop" width="70" height="70">SiMon<span>Shop</span></a>
@@ -269,6 +249,14 @@
         </g>
         <circle cx="16" cy="16" r="2.2" fill="#ecc4c4"/>
       </svg>
+      <svg class="hero-decor hero-decor--br" viewBox="0 0 32 32" aria-hidden="true">
+        <g stroke="#ecc4c4" stroke-width="2.2" stroke-linecap="round" fill="none">
+          <line x1="16" y1="4" x2="16" y2="28"/>
+          <line x1="5.6" y1="10" x2="26.4" y2="22"/>
+          <line x1="26.4" y1="10" x2="5.6" y2="22"/>
+        </g>
+        <circle cx="16" cy="16" r="2.2" fill="#cde0d5"/>
+      </svg>
       <div class="hero-inner">
         <h1>Mở túi, trộn đều, <em>ăn liền</em> tay!</h1>
         <div class="tag">
@@ -284,7 +272,6 @@
         </div>
         <p>Bánh tráng mới từ xưởng, dẻo ngon cùng sốt đậm đà, topping đầy đủ – chuẩn vị trong từng túi!</p>
       </div>
-      <div id="reindeer-lottie" class="hero-reindeer" aria-hidden="true"></div>
     </section>
 
     <section id="san-pham" class="section wrap">
@@ -468,78 +455,138 @@
     // Bấm nền tối để đóng (Esc do <dialog> tự xử lý).
     lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 
-    // Lottie Noel: tuần lộc cố định trong hero + ông già Noel bay ngẫu nhiên ở nền.
+    // Pháo hoa năm mới ở nền: 1-4 pháo hoa cùng lúc trên desktop, 1-2 trên mobile, không trùng vị trí.
     const randomBetween = (min, max) => min + Math.random() * (max - min);
+    const randomInt = (min, max) => Math.floor(randomBetween(min, max + 1));
+    const cloneLottieData = data => (
+      typeof structuredClone === "function" ? structuredClone(data) : JSON.parse(JSON.stringify(data))
+    );
+    const getMaxFireworks = () => (window.innerWidth < 768 ? 2 : 4);
 
-    function initReindeerLottie(reducedMotion) {
-      const el = document.getElementById("reindeer-lottie");
-      if (!el || !window.lottie) return;
-      const anim = window.lottie.loadAnimation({
-        container: el,
-        renderer: "svg",
-        loop: !reducedMotion,
-        autoplay: !reducedMotion,
-        path: "assets/reindeer.json",
-        rendererSettings: { preserveAspectRatio: "xMidYMax meet" },
-      });
-      if (reducedMotion) {
-        anim.addEventListener("DOMLoaded", () => anim.goToAndStop(45, true));
-      }
+    function boxesOverlap(a, b, gap) {
+      return !(
+        a.x + a.size + gap <= b.x ||
+        b.x + b.size + gap <= a.x ||
+        a.y + a.size + gap <= b.y ||
+        b.y + b.size + gap <= a.y
+      );
     }
 
-    function initSantaBackground(reducedMotion) {
-      const el = document.getElementById("santa-lottie");
-      if (!el || !window.lottie || reducedMotion) return;
-      const anim = window.lottie.loadAnimation({
-        container: el,
-        renderer: "svg",
-        loop: false,
-        autoplay: false,
-        path: "assets/santa.json",
-        rendererSettings: { preserveAspectRatio: "xMidYMid meet" },
-      });
-      let timerId = null;
+    function pickFireworkSpot(activeList, recentSpot) {
+      const mobile = window.innerWidth < 768;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const headerEl = document.querySelector("header");
+      const topMin = (headerEl ? Math.ceil(headerEl.getBoundingClientRect().height) : 76) + 8;
+      const pad = mobile ? 8 : 16;
+      const gap = mobile ? 14 : 20;
+      const usableW = vw - pad * 2;
+      const usableH = vh - topMin - pad;
+      const maxSize = Math.min(mobile ? 215 : 310, Math.floor(usableW * (mobile ? 0.56 : 0.34)), Math.floor(usableH * 0.48));
+      const minSize = Math.min(maxSize, mobile ? 155 : 220);
+      if (maxSize < 90 || usableW < maxSize || usableH < maxSize) return null;
 
-      const scheduleFlight = (minMs, maxMs) => {
-        clearTimeout(timerId);
-        if (document.hidden) return;
-        timerId = setTimeout(launchFlight, randomBetween(minMs, maxMs));
+      for (let attempt = 0; attempt < 50; attempt++) {
+        const size = Math.round(randomBetween(minSize, maxSize));
+        const x = Math.round(randomBetween(pad, vw - pad - size));
+        const y = Math.round(randomBetween(topMin, vh - pad - size));
+        const cand = { x, y, size };
+        const hitsActive = activeList.some(item => boxesOverlap(cand, item, gap));
+        const hitsRecent = attempt < 25 && recentSpot && boxesOverlap(cand, recentSpot, gap);
+        if (!hitsActive && !hitsRecent) return cand;
+      }
+      return null;
+    }
+
+    async function initFireworksBackground(reducedMotion) {
+      const layer = document.getElementById("fireworks-bg");
+      if (!layer || !window.lottie || reducedMotion) return;
+      const res = await fetch("assets/fireworks.json");
+      if (!res.ok) return;
+      const baseData = await res.json();
+
+      const active = [];
+      const timers = new Set();
+      let recentSpot = null;
+
+      const addTimer = (fn, ms) => {
+        const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
+        timers.add(id);
+      };
+      const clearTimers = () => { timers.forEach(clearTimeout); timers.clear(); };
+
+      const removeBurst = entry => {
+        const idx = active.indexOf(entry);
+        if (idx !== -1) active.splice(idx, 1);
+        recentSpot = { x: entry.x, y: entry.y, size: entry.size };
+        try { entry.anim.destroy(); } catch (_) {}
+        entry.el.remove();
       };
 
-      const launchFlight = () => {
-        if (document.hidden) return;
-        const topVh = randomBetween(16, 76).toFixed(1);
-        const dir = Math.random() < 0.5 ? 1 : -1;
-        const scale = randomBetween(0.86, 1.12).toFixed(2);
-        el.style.top = `${topVh}vh`;
-        el.style.transform = `translate(-50%, -50%) scaleX(${dir}) scale(${scale})`;
-        el.classList.add("is-flying");
-        anim.setSpeed(randomBetween(0.5, 0.78));
-        anim.playSegments([0, 68], true);
+      const spawnOne = () => {
+        if (document.hidden || active.length >= getMaxFireworks()) return false;
+        const spot = pickFireworkSpot(active, recentSpot);
+        if (!spot) return false;
+        const el = document.createElement("div");
+        el.className = "firework-burst";
+        el.style.left = `${spot.x}px`;
+        el.style.top = `${spot.y}px`;
+        el.style.width = `${spot.size}px`;
+        el.style.height = `${spot.size}px`;
+        layer.appendChild(el);
+        const anim = window.lottie.loadAnimation({
+          container: el,
+          renderer: "svg",
+          loop: false,
+          autoplay: true,
+          animationData: cloneLottieData(baseData),
+          rendererSettings: { preserveAspectRatio: "xMidYMid meet" },
+        });
+        anim.setSpeed(randomBetween(0.85, 1.15));
+        const entry = { ...spot, el, anim };
+        active.push(entry);
+        anim.addEventListener("complete", () => removeBurst(entry));
+        return true;
       };
 
-      anim.addEventListener("DOMLoaded", () => scheduleFlight(1200, 2400));
-      anim.addEventListener("complete", () => {
-        el.classList.remove("is-flying");
-        scheduleFlight(5500, 13000);
-      });
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) {
-          clearTimeout(timerId);
-          anim.pause();
-        } else if (el.classList.contains("is-flying")) {
-          anim.play();
-        } else {
-          scheduleFlight(2000, 5000);
+      const scheduleWave = (isInitial) => {
+        if (document.hidden) return;
+        const maxNow = getMaxFireworks();
+        const target = isInitial ? Math.min(maxNow, Math.max(2, randomInt(2, maxNow))) : randomInt(1, maxNow);
+        const toSpawn = Math.max(0, target - active.length);
+        for (let i = 0; i < toSpawn; i++) {
+          addTimer(spawnOne, isInitial ? i * randomBetween(240, 480) : i * randomBetween(280, 720));
+        }
+        addTimer(() => scheduleWave(false), randomBetween(1800, 3200));
+      };
+
+      window.addEventListener("resize", () => {
+        const limit = getMaxFireworks();
+        for (let i = active.length - 1; i >= 0; i--) {
+          const item = active[i];
+          if (i >= limit || item.x + item.size > window.innerWidth || item.y + item.size > window.innerHeight) {
+            removeBurst(item);
+          }
         }
       });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          clearTimers();
+          active.forEach(item => item.anim.pause());
+        } else {
+          active.forEach(item => item.anim.play());
+          addTimer(() => scheduleWave(false), randomBetween(400, 900));
+        }
+      });
+
+      addTimer(() => scheduleWave(true), 350);
     }
 
     window.addEventListener("DOMContentLoaded", () => {
       try {
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        initReindeerLottie(reducedMotion);
-        initSantaBackground(reducedMotion);
+        initFireworksBackground(reducedMotion).catch(() => {});
       } catch (_) {}
     });
   </script>
